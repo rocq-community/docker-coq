@@ -236,8 +236,8 @@ images:
         # (or any nonempty string) as coq-serapi 8.20.0+_ supports ocaml 4.12.0+
   ## coqorg/coq:8.15
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.14.2-flambda', '4.13.1-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.13.1-flambda']
+      base: ['4.14.2-flambda', '4.13.1-flambda']
       coq: ['8.15.2']
     build: &build_coq_oldstable
       keywords:
@@ -250,17 +250,12 @@ images:
         VCS_REF: 'V{matrix[coq]}'
         COQ_CORE_PINNED: ''
         COQ_EXTRA_OPAM: 'coq-bignums'
-        COQ_INSTALL_SERAPI: '{matrix[base][//4.05.0/]}'
-        # as coq-serapi does not support ocaml 4.05.0
+        COQ_INSTALL_SERAPI: 'true'
       tags:
         # full tag
         - tag: '{matrix[coq]}-ocaml-{matrix[base]}'
-        # abbreviated tag (*-ocaml-4.05)
-        - tag: '{matrix[coq][%.*]}-ocaml-{matrix[base][%.*]}'
-          if: '{matrix[base]} == 4.05.0'
-        # abbreviated tag (*-ocaml-4.07-flambda)
+        # abbreviated tag (*-ocaml-4.13-flambda)
         - tag: '{matrix[coq][%.*]}-ocaml-{matrix[base][%.*-*]}-flambda'
-          if: '{matrix[base]} != 4.05.0'
         # default tag (8.15.2)
         - tag: '{matrix[coq]}'
           if: '{matrix[base]} == {matrix[default]}'
@@ -270,8 +265,8 @@ images:
   ## coqorg/coq:8.15-native
   ## coqorg/coq:8.15-native-flambda
   - matrix:
-      default: ['4.07.1']
-      base: ['4.07.1', '4.07.1-flambda']
+      default: ['4.13.1']
+      base: ['4.13.1', '4.13.1-flambda']
       coq: ['8.15.2']
     build: &build_coq_oldstable_native
       <<: *build_coq_oldstable
@@ -282,60 +277,59 @@ images:
         COQ_CORE_PINNED: ''
         COQ_EXTRA_OPAM: 'coq-native coq-bignums'
         COQ_INSTALL_SERAPI: 'true'
-        # (or any nonempty string) as coq-serapi supports ocaml 4.07.1
       tags:
         # full tag
         - tag: '{matrix[coq]}-native-ocaml-{matrix[base]}'
-        # abbreviated tag (*-ocaml-4.07)
+        # abbreviated tag (*-ocaml-4.13)
         - tag: '{matrix[coq][%.*]}-native-ocaml-{matrix[base][%.*]}'
           if: '{matrix[base]} == {matrix[default]}'
-        # abbreviated tag (*-ocaml-4.07-flambda)
+        # abbreviated tag (*-ocaml-4.13-flambda)
         - tag: '{matrix[coq][%.*]}-native-ocaml-{matrix[base][%.*-*]}-flambda'
           if: '{matrix[base]} != {matrix[default]}'
-        # default tag (8.13.2-native)
+        # default tag (8.15.2-native)
         - tag: '{matrix[coq]}-native'
           if: '{matrix[base]} == {matrix[default]}'
-        # default tag (8.13.2-native-flambda)
+        # default tag (8.15.2-native-flambda)
         - tag: '{matrix[coq]}-native-flambda'
           if: '{matrix[base]} != {matrix[default]}'
-        # abbreviated tag (8.13-native)
+        # abbreviated tag (8.15-native)
         - tag: '{matrix[coq][%.*]}-native'
           if: '{matrix[base]} == {matrix[default]}'
-        # abbreviated tag (8.13-native-flambda)
+        # abbreviated tag (8.15-native-flambda)
         - tag: '{matrix[coq][%.*]}-native-flambda'
           if: '{matrix[base]} != {matrix[default]}'
   ## coqorg/coq:8.14
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.14.2-flambda', '4.13.1-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.13.1-flambda']
+      base: ['4.14.2-flambda', '4.13.1-flambda']
       coq: ['8.14.1']
     build:
       <<: *build_coq_oldstable
   ## coqorg/coq:8.14-native
   - matrix:
-      default: ['4.07.1']
-      base: ['4.07.1', '4.07.1-flambda']
+      default: ['4.13.1']
+      base: ['4.13.1', '4.13.1-flambda']
       coq: ['8.14.1']
     build:
       <<: *build_coq_oldstable_native
   ## coqorg/coq:8.13
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.14.2-flambda', '4.13.1-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.13.1-flambda']
+      base: ['4.14.2-flambda', '4.13.1-flambda']
       coq: ['8.13.2']
     build:
       <<: *build_coq_oldstable
   ## coqorg/coq:8.13-native
   - matrix:
-      default: ['4.07.1']
-      base: ['4.07.1', '4.07.1-flambda']
+      default: ['4.13.1']
+      base: ['4.13.1', '4.13.1-flambda']
       coq: ['8.13.2']
     build:
       <<: *build_coq_oldstable_native
   ## coqorg/coq:8.x < 8.13
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.11.2-flambda', '4.10.2-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.11.2-flambda']
+      base: ['4.11.2-flambda']
       coq: ['8.12.2', '8.11.2']
     build: &build_coq_old_old_stable
       keywords:
@@ -347,18 +341,13 @@ images:
         COQ_VERSION: '{matrix[coq]}'
         VCS_REF: 'V{matrix[coq]}'
         COQ_CORE_PINNED: ''
-        COQ_EXTRA_OPAM: 'coq-native coq-bignums'
-        COQ_INSTALL_SERAPI: '{matrix[base][//4.05.0/]}'
-        # as coq-serapi does not support ocaml 4.05.0
+        COQ_EXTRA_OPAM: 'coq-native coq-bignums cmdliner<2.0'
+        COQ_INSTALL_SERAPI: 'true'
       tags:
         # full tag
         - tag: '{matrix[coq]}-ocaml-{matrix[base]}'
-        # abbreviated tag (*-ocaml-4.05)
-        - tag: '{matrix[coq][%.*]}-ocaml-{matrix[base][%.*]}'
-          if: '{matrix[base]} == 4.05.0'
-        # abbreviated tag (*-ocaml-4.07-flambda)
+        # abbreviated tag (*-ocaml-4.11-flambda)
         - tag: '{matrix[coq][%.*]}-ocaml-{matrix[base][%.*-*]}-flambda'
-          if: '{matrix[base]} != 4.05.0'
         # default tag (8.12.2)
         - tag: '{matrix[coq]}'
           if: '{matrix[base]} == {matrix[default]}'
@@ -367,8 +356,8 @@ images:
           if: '{matrix[base]} == {matrix[default]}'
   ## coqorg/coq:8.x (bis, other ocaml versions)
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.09.1-flambda', '4.08.1-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.09.1-flambda']
+      base: ['4.09.1-flambda']
       coq: ['8.10.2', '8.9.1', '8.8.2']
     build:
       <<: *build_coq_old_old_stable
@@ -377,13 +366,12 @@ images:
         COQ_VERSION: '{matrix[coq]}'
         VCS_REF: 'V{matrix[coq]}'
         COQ_CORE_PINNED: ''
-        COQ_EXTRA_OPAM: 'coq-native coq-bignums'
-        COQ_INSTALL_SERAPI: '{matrix[base][//4.05.0/]}'
-        # as coq-serapi does not support ocaml 4.05.0
+        COQ_EXTRA_OPAM: 'coq-native coq-bignums cmdliner<2.0'
+        COQ_INSTALL_SERAPI: 'true'
   ## coqorg/coq:8.7
   - matrix:
-      default: ['4.07.1-flambda']
-      base: ['4.09.1-flambda', '4.08.1-flambda', '4.07.1-flambda', '4.05.0']
+      default: ['4.09.1-flambda']
+      base: ['4.09.1-flambda']
       coq: ['8.7.2']
     build:
       <<: *build_coq_old_old_stable
